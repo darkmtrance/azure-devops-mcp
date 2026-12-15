@@ -46,11 +46,13 @@ La guía del participante es [`workshop.md`](workshop.md). Aquí van los tiempos
 | Qué | Resultado |
 |---|---|
 | `verify-setup` .sh y .ps1 (PowerShell 7 y 5.1) | ✅ (se corrigió: daba ✅ con una sesión caducada) |
-| Crear proyecto Agile + subir código | ✅ (con `az devops project create` y push; Import desde GitHub no probado porque el repo no estaba publicado) |
+| Crear proyecto Agile + **Import** desde GitHub (interfaz web) | ✅ |
 | `seed-backlog` .sh y .ps1 | ✅ 13 work items, jerarquía, estados, Sprint 1 como `current` |
 | Herramientas MCP de los prompts 1–6, llamadas directamente (`-a azcli`) | ✅ todos los checkpoints; 26 herramientas con `-d`, 44 sin `-d` |
 | El código del PR generado funciona | ✅ tras quitar el marcador `<</…>>` con un segundo commit |
-| Copilot en VS Code y login interactivo en el navegador | ⏳ pendiente de prueba manual |
+| Agente real: los 6 prompts de la guía con **Claude Code** (sin interfaz) + MCP `ado` | ✅ todos los checkpoints; PR #2 correcto, sin marcadores; unos USD 1,70 en total |
+| Copilot en VS Code | ⛔ no probado: el Copilot corporativo tenía el presupuesto agotado (*Usage Blocked*). La carpeta abrió en **Restricted Mode**, que impide arrancar el MCP (ya está en la guía) |
+| Login interactivo del MCP en el navegador | ⏳ no probado (se usó `-a azcli`) |
 
 Repite esta prueba antes de cada edición del taller: el servidor cambia seguido.
 

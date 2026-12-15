@@ -230,6 +230,7 @@ Tres cosas que importan:
 
 ### Paso 2.2 · Arranca el servidor e inicia sesión
 
+0. Si VS Code muestra la barra **Restricted Mode** arriba, pulsa **Manage → Trust** (o acepta *"Yes, I trust the authors"* al abrir la carpeta). En modo restringido VS Code **no arranca servidores MCP** y no verás el enlace **Start**.
 1. En `mcp.json`, encima de `"ado"`, aparece el enlace **Start**. Púlsalo.
 2. VS Code te pide el nombre de la organización: escribe solo el nombre (ej. `ana-lab`).
 3. Se abre el navegador para iniciar sesión. Usa **la cuenta personal** de tu organización.
@@ -495,6 +496,8 @@ Al terminar (o cuando ya no lo uses):
 | El agente consulta otro proyecto o pregunta cuál | Nombra `task-api-workshop` explícitamente en el prompt. |
 | En el prompt 5 el agente edita archivos locales en vez de usar el MCP | Recuérdale "usa solo las herramientas de Azure DevOps, no edites archivos locales". Es parte de la lección: el agente elige herramientas y tú lo guías. |
 | El PR del prompt 5 borra código existente | `repo_file_write` reemplaza el archivo completo. No apruebes el PR. Pídele al agente que lea de nuevo `main` y reescriba el archivo **conservando** todas las funciones. |
+| No aparece **Start** encima de `"ado"` en `mcp.json` | La carpeta está en **Restricted Mode**. Pulsa **Manage → Trust** en la barra superior. |
+| Copilot muestra *"Usage Blocked: Your organization or enterprise has exceeded its Copilot budget"* | Estás usando el Copilot de tu empresa y su presupuesto se agotó. Cierra sesión de esa cuenta en VS Code e inicia con una cuenta personal de GitHub (Copilot Free), o haz el taller con otro IDE (Extra B). |
 | Copilot Free dice que alcanzaste el límite | El plan gratuito tiene un cupo mensual de mensajes de chat. Usa otro modelo del selector, otra cuenta o el Extra B con otro IDE. |
 
 ---
