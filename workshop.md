@@ -165,7 +165,9 @@ Ve a **Boards → Sprints** y elige **Sprint 1**. Deberías ver 4 historias:
 | Mark task as done | Active | **No** |
 | Add due date to tasks | New | **No** |
 
-En **Boards → Backlogs** (nivel Epics) verás `Task API MVP` → 2 Features → 6 historias.
+En **Boards → Backlogs**, cambia el selector de nivel (arriba a la derecha, dice *Stories*) a **Features** y pulsa **+** (*Expand*): verás `Task management` y `Task organization` con sus 6 historias.
+
+> El nivel **Epics** viene desactivado por defecto en el equipo, por eso `Task API MVP` no aparece en el selector. Para verlo: **Team settings (⚙ en el backlog) → Backlogs → marca Epics**.
 
 > En el selector de sprints también aparecen `Iteration 1`, `Iteration 2` e `Iteration 3`, vacías. Las crea la plantilla Agile por defecto: ignóralas.
 

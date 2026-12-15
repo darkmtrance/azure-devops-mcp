@@ -1,3 +1,6 @@
 node_modules/
 .env
 *.log
+
+# Informe interno de pruebas (capturas con datos de la organización y del usuario)
+informe-prueba-e2e/
