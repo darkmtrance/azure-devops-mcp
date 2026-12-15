@@ -1,9 +1,10 @@
-# Precarga el backlog del workshop: 2 sprints, 1 Epic, 2 Features, 6 User Stories y algunas Tasks.
+﻿# Precarga el backlog del workshop: 2 sprints, 1 Epic, 2 Features, 6 User Stories y algunas Tasks.
 # Uso: ./scripts/seed-backlog.ps1 -Org mi-org -Project task-api-workshop
 param(
   [Parameter(Mandatory = $true)][string]$Org,
   [Parameter(Mandatory = $true)][string]$Project
 )
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = 'Stop'
 $OrgUrl = "https://dev.azure.com/$Org"
 $Team = "$Project Team"
