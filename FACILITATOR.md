@@ -38,7 +38,22 @@ La guía del participante es [`workshop.md`](workshop.md). Aquí van los tiempos
 
 - **CP2 / CP4:** `Mark task as done` y `Add due date to tasks`. Si el participante le puso Task a otra historia, su respuesta cambia; vale igual mientras agente y humano coincidan.
 - **CP5:** el prompt 3 repetido devuelve solo `Add due date to tasks`.
-- **CP6:** el PR modifica solo `src/tasks.js`. Valida en voz alta que `updateStatus` siga existiendo en el diff (`repo_file_write` reemplaza el archivo completo).
+- **CP6:** el PR modifica solo `src/tasks.js`. Valida en voz alta que `updateStatus` siga existiendo en el diff (`repo_file_write` reemplaza el archivo completo) y que no haya líneas `<</…>>` al final: son marcadores de seguridad del servidor copiados por error. En la prueba E2E pasó, y es un buen ejemplo de por qué se revisa el PR.
+
+## Última prueba de punta a punta
+
+**2026-12-15**, con `@azure-devops/mcp` 2.11.1, Azure CLI 2.94.1 y la extensión `azure-devops` 1.0.12, en Windows 11.
+
+| Qué | Resultado |
+|---|---|
+| `verify-setup` .sh y .ps1 (PowerShell 7 y 5.1) | ✅ (se corrigió: daba ✅ con una sesión caducada) |
+| Crear proyecto Agile + subir código | ✅ (con `az devops project create` y push; Import desde GitHub no probado porque el repo no estaba publicado) |
+| `seed-backlog` .sh y .ps1 | ✅ 13 work items, jerarquía, estados, Sprint 1 como `current` |
+| Herramientas MCP de los prompts 1–6, llamadas directamente (`-a azcli`) | ✅ todos los checkpoints; 26 herramientas con `-d`, 44 sin `-d` |
+| El código del PR generado funciona | ✅ tras quitar el marcador `<</…>>` con un segundo commit |
+| Copilot en VS Code y login interactivo en el navegador | ⏳ pendiente de prueba manual |
+
+Repite esta prueba antes de cada edición del taller: el servidor cambia seguido.
 
 ## Problemas frecuentes y solución rápida
 
