@@ -86,7 +86,7 @@ Responde sin error (con una lista vacía, por ahora).
 ### 0.6 Clona el repo base
 
 ```bash
-git clone https://github.com/<facilitador>/azure-devops-mcp.git
+git clone https://github.com/darkmtrance/azure-devops-mcp.git
 cd azure-devops-mcp
 npm install
 npm start
@@ -131,7 +131,7 @@ Deberías ver **solo ✅** y `0 pendientes`. Además, comprueba a mano lo que el
 ### Paso 1.2 · Importa el código al Azure Repo
 
 1. Ve a **Repos**. Como el repo `task-api-workshop` está vacío, verás la sección **Import a repository**. Pulsa **Import**.
-2. **Repository type:** Git. **Clone URL:** `https://github.com/<facilitador>/azure-devops-mcp.git`. No marques autenticación.
+2. **Repository type:** Git. **Clone URL:** `https://github.com/darkmtrance/azure-devops-mcp.git`. No marques autenticación.
 3. Pulsa **Import** y espera unos segundos.
 
 **Qué deberías ver:** en **Repos → Files**, la carpeta `src/` con `server.js` y `tasks.js`, y la rama `main`.

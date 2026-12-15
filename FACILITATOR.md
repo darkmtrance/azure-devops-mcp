@@ -4,8 +4,7 @@ La guía del participante es [`workshop.md`](workshop.md). Aquí van los tiempos
 
 ## Antes de publicar el material
 
-- [ ] Publica este repo como **público** en GitHub, con la rama por defecto `main`.
-- [ ] Reemplaza `<facilitador>` en `workshop.md` (Pasos 0.6 y 1.2) por tu usuario u organización de GitHub.
+- [x] Repo publicado en <https://github.com/darkmtrance/azure-devops-mcp> (rama `main`). Si lo mueves, actualiza la URL en `workshop.md` (Pasos 0.6 y 1.2).
 - [ ] Revisa que el repo no contenga nada de clientes, de Indra ni credenciales.
 - [ ] Haz el taller completo tú mismo en una organización limpia la semana anterior. El servidor MCP local cambia seguido y el remoto está en vista previa.
 
