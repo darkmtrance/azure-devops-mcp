@@ -1,6 +1,6 @@
 ---
 name: ado-board
-description: Consulta (solo lectura) el board de Azure DevOps: sprints, User Stories, Tasks, estados, asignados y criterios de aceptación. Úsalo cuando pregunten por historias de usuario, tareas, sprints o el estado del board de un proyecto de Azure DevOps.
+description: "Consulta (solo lectura) el board de Azure DevOps: sprints, User Stories, Tasks, estados, asignados y criterios de aceptación. Úsalo cuando pregunten por historias de usuario, tareas, sprints o el estado del board de un proyecto de Azure DevOps."
 ---
 
 # ado-board
