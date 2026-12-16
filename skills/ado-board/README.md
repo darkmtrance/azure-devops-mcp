@@ -56,11 +56,12 @@ mkdir -p .github/skills && cp -r /tmp/ado-mcp/skills/ado-board .github/skills/
 
 ```powershell
 # Windows (PowerShell)
-git clone --depth 1 https://github.com/darkmtrance/azure-devops-mcp.git $env:TEMPdo-mcp
+git clone --depth 1 https://github.com/darkmtrance/azure-devops-mcp.git $env:TEMP\ado-mcp
 New-Item -ItemType Directory -Force .github\skills | Out-Null
-Copy-Item -Recurse $env:TEMPdo-mcp\skillsdo-board .github\skills```
+Copy-Item -Recurse $env:TEMP\ado-mcp\skills\ado-board .github\skills\
+```
 
-Solo para ti, en todos tus proyectos: copia la carpeta a `~/.copilot/skills/ado-board/` (en Windows, `%USERPROFILE%\.copilot\skillsdo-board\`).
+Solo para ti, en todos tus proyectos: copia la carpeta a `~/.copilot/skills/ado-board/` (en Windows, `%USERPROFILE%\.copilot\skills\ado-board\`).
 
 Después:
 
