@@ -14,6 +14,7 @@ Repo base del workshop **"Tu Azure DevOps, consultado por un agente"**.
 | `scripts/verify-setup.*` | Verifica los requisitos del Paso 0 |
 | `scripts/seed-backlog.*` | Precarga sprints, Epic, Features, User Stories y Tasks con `az boards` |
 | `scripts/set-pat.*` | Plan B de autenticación: carga un PAT solo en la sesión de terminal |
+| [`skills/ado-board/`](skills/ado-board/README.md) | Skill de solo lectura para consultar el board con menos tokens que el MCP |
 
 ## Arrancar la API
 

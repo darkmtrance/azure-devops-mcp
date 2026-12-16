@@ -440,6 +440,26 @@ Microsoft ofrece un servidor MCP **remoto**, alojado por ellos, en **vista previ
 
 En el taller usamos el local porque hoy es el más estable y el filtro `-d` es suyo. Revisa el estado del remoto en <https://learn.microsoft.com/azure/devops/mcp-server/remote-mcp-server>.
 
+### Extra D · Solo consultar el board: MCP o skill
+
+Si tu agente solo va a **consultar** el board (historias, tareas, sprints), un skill con un script que devuelve tablas compactas gasta menos tokens que el MCP. Medido con las mismas 3 consultas y el mismo agente:
+
+| Promedio por consulta | MCP | Skill [`ado-board`](skills/ado-board/README.md) |
+|---|---|---|
+| Costo | USD 0,138 | USD 0,094 (−32 %) |
+| Caracteres que devuelve la herramienta | 4.208 | 400 |
+
+El MCP devuelve el JSON completo de la API (URLs, revisiones, columnas). El script devuelve una fila por historia. Con boards grandes la diferencia crece.
+
+Pruébalo con el proyecto del taller:
+
+```powershell
+$env:ADO_ORG = "<tu-organizacion>"   # en bash: export ADO_ORG=<tu-organizacion>
+python skills/ado-board/scripts/ado.py stories --project task-api-workshop --sprint "Sprint 1"
+```
+
+**Cuándo usar cada uno:** skill para leer, MCP para escribir (crear Tasks, ramas, PRs) o cuando quieres cero código que mantener. Se pueden combinar: el skill para las consultas y el MCP con `-d` mínimo para las escrituras.
+
 ### Plan B · Autenticación con PAT
 
 Si el inicio de sesión por navegador falla, usa un **Personal Access Token**:
