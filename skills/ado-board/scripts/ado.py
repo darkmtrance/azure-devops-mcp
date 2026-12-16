@@ -1,15 +1,19 @@
 """ado-board: consultas compactas de solo lectura a Azure Boards (API REST 7.1).
 
-Configuración (variables de entorno):
-  ADO_ORG  nombre de la organización (obligatorio), p. ej. "mi-org" para https://dev.azure.com/mi-org
-  ADO_PAT  Personal Access Token con scope "Work Items: Read" (opcional).
-           Si no existe, se usa el token de la sesión de Azure CLI (`az login`).
+Organización (la primera que exista):
+  1. --org mi-org
+  2. variable de entorno ADO_ORG
+  3. valor por defecto de Azure CLI: az devops configure --defaults organization=https://dev.azure.com/mi-org
+Autenticación:
+  ADO_PAT (scope "Work Items: Read") si existe; si no, el token de la sesión de Azure CLI (`az login`).
 """
 import argparse, base64, html, json, os, re, shutil, subprocess, sys, urllib.error, urllib.parse, urllib.request
 
 sys.stdout.reconfigure(encoding='utf-8')
 ADO_RESOURCE = '499b84ac-1321-427f-aa17-267ca6975798'  # ID de recurso de Azure DevOps en Entra ID
 _auth_header = None
+_org = None
+_org_arg = None
 
 
 def fail(msg):
@@ -17,11 +21,28 @@ def fail(msg):
     sys.exit(1)
 
 
+def az_cli():
+    return shutil.which('az') or shutil.which('az.cmd')
+
+
+def org_from_az_defaults():
+    az = az_cli()
+    if not az:
+        return ''
+    r = subprocess.run([az, 'devops', 'configure', '--list'], capture_output=True, text=True)
+    m = re.search(r'^\s*organization\s*=\s*(\S+)', r.stdout or '', re.M)
+    return m.group(1) if m else ''
+
+
 def org_url():
-    org = os.environ.get('ADO_ORG', '').strip().strip('/')
-    if not org:
-        fail('falta la variable ADO_ORG (nombre de la organización de Azure DevOps).')
-    return f'https://dev.azure.com/{org.rsplit("/", 1)[-1]}'
+    global _org
+    if not _org:
+        org = (_org_arg or os.environ.get('ADO_ORG', '') or org_from_az_defaults()).strip().strip('/')
+        if not org:
+            fail('no sé qué organización usar. Pasa --org <nombre>, define ADO_ORG, o ejecuta una vez: '
+                 'az devops configure --defaults organization=https://dev.azure.com/<nombre>')
+        _org = org.rsplit('/', 1)[-1]
+    return f'https://dev.azure.com/{_org}'
 
 
 def auth_header():
@@ -31,7 +52,7 @@ def auth_header():
     if os.environ.get('ADO_PAT'):
         _auth_header = 'Basic ' + base64.b64encode(f":{os.environ['ADO_PAT']}".encode()).decode()
         return _auth_header
-    az = shutil.which('az') or shutil.which('az.cmd')
+    az = az_cli()
     if not az:
         fail('no hay ADO_PAT ni Azure CLI instalada. Define ADO_PAT o instala Azure CLI y ejecuta `az login`.')
     r = subprocess.run([az, 'account', 'get-access-token', '--resource', ADO_RESOURCE, '--query', 'accessToken', '-o', 'tsv'],
@@ -151,13 +172,16 @@ def cmd_wiql(a):
 
 
 def main():
+    global _org_arg
     p = argparse.ArgumentParser(description='Consultas compactas de solo lectura a Azure Boards.')
+    p.add_argument('--org', help='organización (si no, ADO_ORG o el valor por defecto de az devops configure)')
     s = p.add_subparsers(dest='cmd', required=True)
     x = s.add_parser('sprints', help='sprints del equipo'); x.add_argument('--project', required=True); x.add_argument('--team'); x.set_defaults(fn=cmd_sprints)
     x = s.add_parser('stories', help='User Stories con conteo de Tasks'); x.add_argument('--project', required=True); x.add_argument('--sprint'); x.add_argument('--state'); x.set_defaults(fn=cmd_stories)
     x = s.add_parser('story', help='detalle de uno o varios work items'); x.add_argument('ids', type=int, nargs='+'); x.add_argument('--project', required=True); x.set_defaults(fn=cmd_story)
     x = s.add_parser('wiql', help='consulta WIQL libre'); x.add_argument('query'); x.add_argument('--project', required=True); x.set_defaults(fn=cmd_wiql)
     a = p.parse_args()
+    _org_arg = a.org
     a.fn(a)
 
 
