@@ -458,6 +458,8 @@ $env:ADO_ORG = "<tu-organizacion>"   # en bash: export ADO_ORG=<tu-organizacion>
 python skills/ado-board/scripts/ado.py stories --project task-api-workshop --sprint "Sprint 1"
 ```
 
+Detalle de la medición: [`docs/skill-vs-mcp.md`](docs/skill-vs-mcp.md).
+
 **Cuándo usar cada uno:** skill para leer, MCP para escribir (crear Tasks, ramas, PRs) o cuando quieres cero código que mantener. Se pueden combinar: el skill para las consultas y el MCP con `-d` mínimo para las escrituras.
 
 ### Plan B · Autenticación con PAT

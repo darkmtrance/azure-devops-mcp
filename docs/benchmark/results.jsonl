@@ -1,0 +1,12 @@
+{"cfg": "MCP", "q": "1", "run": "1", "context_tokens": 169089, "output_tokens": 824, "cost_usd": 0.21500330000000004, "turns": 5, "tool_result_chars": 3295, "tools": ["ToolSearch", "wit_query", "ToolSearch", "wit_work_item"], "ok": true}
+{"cfg": "SKILL", "q": "1", "run": "1", "context_tokens": 94259, "output_tokens": 613, "cost_usd": 0.16275370000000003, "turns": 4, "tool_result_chars": 251, "tools": ["Skill", "Bash"], "ok": true}
+{"cfg": "MCP", "q": "2", "run": "1", "context_tokens": 136721, "output_tokens": 1267, "cost_usd": 0.2091687, "turns": 5, "tool_result_chars": 5705, "tools": ["ToolSearch", "wit_query", "wit_query", "wit_work_item"], "ok": true}
+{"cfg": "SKILL", "q": "2", "run": "1", "context_tokens": 94079, "output_tokens": 328, "cost_usd": 0.1401305, "turns": 4, "tool_result_chars": 251, "tools": ["Skill", "Bash"], "ok": true}
+{"cfg": "MCP", "q": "3", "run": "1", "context_tokens": 133160, "output_tokens": 700, "cost_usd": 0.1808211, "turns": 4, "tool_result_chars": 2510, "tools": ["ToolSearch", "wit_query", "wit_work_item"], "ok": true}
+{"cfg": "SKILL", "q": "3", "run": "1", "context_tokens": 126476, "output_tokens": 650, "cost_usd": 0.1570491, "turns": 5, "tool_result_chars": 698, "tools": ["Skill", "Bash", "Bash"], "ok": true}
+{"cfg": "MCP", "q": "1", "run": "2", "context_tokens": 169212, "output_tokens": 767, "cost_usd": 0.0753443, "turns": 5, "tool_result_chars": 3539, "tools": ["ToolSearch", "wit_query", "ToolSearch", "wit_work_item"], "ok": true}
+{"cfg": "SKILL", "q": "1", "run": "2", "context_tokens": 94259, "output_tokens": 599, "cost_usd": 0.0309969, "turns": 4, "tool_result_chars": 251, "tools": ["Skill", "Bash"], "ok": true}
+{"cfg": "MCP", "q": "2", "run": "2", "context_tokens": 170823, "output_tokens": 1226, "cost_usd": 0.0957587, "turns": 6, "tool_result_chars": 7687, "tools": ["ToolSearch", "wit_query", "wit_query", "wit_query", "wit_work_item"], "ok": true}
+{"cfg": "SKILL", "q": "2", "run": "2", "context_tokens": 94291, "output_tokens": 442, "cost_usd": 0.03436, "turns": 4, "tool_result_chars": 251, "tools": ["Skill", "Bash"], "ok": true}
+{"cfg": "MCP", "q": "3", "run": "2", "context_tokens": 133133, "output_tokens": 671, "cost_usd": 0.053364499999999995, "turns": 4, "tool_result_chars": 2510, "tools": ["ToolSearch", "wit_query", "wit_work_item"], "ok": true}
+{"cfg": "SKILL", "q": "3", "run": "2", "context_tokens": 126476, "output_tokens": 616, "cost_usd": 0.0380011, "turns": 5, "tool_result_chars": 698, "tools": ["Skill", "Bash", "Bash"], "ok": true}

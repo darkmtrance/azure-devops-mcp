@@ -17,6 +17,8 @@ Mismas 3 consultas al board, mismo agente (Claude Code sin interfaz), 2 ejecucio
 
 Para **escribir** (crear Tasks, ramas, PRs) sigue usando el MCP: este skill no escribe.
 
+Justificación completa, con metodología, resultados por consulta y límites: [`docs/skill-vs-mcp.md`](../../docs/skill-vs-mcp.md).
+
 ## Requisitos
 
 - Python 3.8 o superior (sin dependencias externas).

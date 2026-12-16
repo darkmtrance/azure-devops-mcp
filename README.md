@@ -15,6 +15,8 @@ Repo base del workshop **"Tu Azure DevOps, consultado por un agente"**.
 | `scripts/seed-backlog.*` | Precarga sprints, Epic, Features, User Stories y Tasks con `az boards` |
 | `scripts/set-pat.*` | Plan B de autenticación: carga un PAT solo en la sesión de terminal |
 | [`skills/ado-board/`](skills/ado-board/README.md) | Skill de solo lectura para consultar el board con menos tokens que el MCP |
+| [`docs/skill-vs-mcp.md`](docs/skill-vs-mcp.md) | Justificación medida: por qué usar el skill y no el MCP para consultar el board |
+| `docs/benchmark/` | Banco de pruebas reproducible de esa medición |
 
 ## Arrancar la API
 
